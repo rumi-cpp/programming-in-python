@@ -1,0 +1,70 @@
+resources = [
+    [101, "Laptop", "Electronics", 8],
+    [102, "Projector", "Electronics", 0],
+    [103, "Whiteboard", "Classroom", 5],
+    [104, "Microphone", "Audio", 3],
+    [105, "Camera", "Electronics", 2]
+]
+
+
+def display_resources(resources):
+    if len(resources) == 0:
+        print("No resources available.")
+        return
+    for r in resources:
+        if r[3] < 0:
+            print(r[0], r[1], r[2], r[3], "<- INVALID quantity")
+        else:
+            print(r[0], r[1], r[2], r[3])
+
+
+def search_by_category(resources, category):
+    found = False
+    for r in resources:
+        if r[2].lower() == category.lower():
+            print(r[0], r[1], r[2], r[3])
+            found = True
+    if not found:
+        print("No resources found in category:", category)
+
+
+def search_by_id(resources, rid):
+    for r in resources:
+        if r[0] == rid:
+            print(r[0], r[1], r[2], r[3])
+            return
+    print("No resource found with ID:", rid)
+
+
+def find_unavailable(resources):
+    found = False
+    for r in resources:
+        if r[3] <= 0:
+            print(r[0], r[1], "is unavailable (qty:", r[3], ")")
+            found = True
+    if not found:
+        print("All resources are available.")
+
+
+
+display_resources(resources)
+print()
+search_by_category(resources, "Electronics")
+print()
+find_unavailable(resources)
+
+
+print("\n--- Test 1: Unknown resource ID ---")
+search_by_id(resources, 999)
+
+print("\n--- Test 2: Negative quantity ---")
+bad = [[106, "Mouse", "Electronics", -3]]
+display_resources(bad)
+find_unavailable(bad)
+
+print("\n--- Test 3: Zero units ---")
+find_unavailable(resources)
+
+print("\n--- Test 4: Empty list ---")
+display_resources([])
+find_unavailable([])
