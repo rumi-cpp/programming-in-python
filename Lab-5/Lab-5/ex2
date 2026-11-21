@@ -1,0 +1,61 @@
+students = [
+    [201, "Amina", [78, 85, 90]],
+    [202, "Rahim", [65, 70, 68]],
+    [203, "Nadia", [92, 88, 95]],
+    [204, "Hasan", [55, 60, 65]],
+    [205, "Tania", [80, 80, 80]]
+]
+
+
+def calculate_average(marks):
+    if len(marks) == 0:
+        return -1                 # no marks
+    for m in marks:
+        if m < 0 or m > 100:
+            return -1             # invalid mark
+    return sum(marks) / len(marks)
+
+
+def classify_performance(average):
+    if average == -1:
+        return "Invalid data"
+    elif average >= 80:
+        return "Excellent"
+    elif average >= 70:
+        return "Good"
+    elif average >= 60:
+        return "Satisfactory"
+    else:
+        return "Needs Improvement"
+
+
+def display_report(students):
+    if len(students) == 0:
+        print("No student records.")
+        return
+    for s in students:
+        avg = calculate_average(s[2])
+        if avg == -1:
+            print(s[0], s[1], "N/A", classify_performance(avg))
+        else:
+            print(s[0], s[1], round(avg, 2), classify_performance(avg))
+
+
+# ---------- Main ----------
+display_report(students)
+
+# ---------- Testing and Debugging ----------
+print("\n--- Test 1: Equal marks ---")
+display_report([[206, "Equal", [70, 70, 70]]])
+
+print("\n--- Test 2: Tied averages ---")
+display_report([
+    [207, "TieA", [75, 75, 75]],
+    [208, "TieB", [70, 75, 80]]
+])
+
+print("\n--- Test 3: Invalid mark ---")
+display_report([[209, "Invalid", [85, 120, 90]]])
+
+print("\n--- Test 4: No marks ---")
+display_report([[210, "Empty", []]])
